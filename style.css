@@ -1,1 +1,717 @@
+:root {
+  --paper: #f1efe7;
+  --ink: #20211e;
+  --lime: #c9ff35;
+  --olive: #829a39;
+  --muted: #77776e;
+  --line: #d5d2c9;
+  --soft: #e6e3d9;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Space Grotesk", sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVEGACIÓN */
+
+.navbar {
+  min-height: 78px;
+  padding: 20px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(241,239,231,.96);
+  backdrop-filter: blur(12px);
+}
+
+.logo,
+.footer-logo {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.logo span,
+.footer-logo span {
+  color: var(--olive);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  transition: color .25s;
+}
+
+.nav-links a:hover {
+  color: var(--olive);
+}
+
+.nav-cta {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--ink);
+  transition: .25s;
+}
+
+.nav-cta:hover {
+  background: var(--lime);
+  border-color: var(--lime);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* ELEMENTOS GENERALES */
+
+.eyebrow,
+.section-number,
+.card-category,
+.image-label,
+.hero-note,
+.small-note,
+.manifesto-signature,
+.contact-note {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.8px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  background: var(--olive);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--olive);
+}
+
+.button {
+  display: inline-block;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 17px 24px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.button:hover {
+  background: var(--ink);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* PORTADA */
+
+.hero {
+  padding: 85px 8%;
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 9vw, 120px);
+  font-weight: 700;
+  letter-spacing: -9px;
+  line-height: .87;
+  margin: 35px 0;
+}
+
+.hero h1 span {
+  color: var(--olive);
+}
+
+.hero-description {
+  max-width: 470px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: #55564e;
+  margin-bottom: 15px;
+}
+
+.hero-note {
+  margin-top: 50px;
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.hero-art {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background: #d5d2c9;
+}
+
+.hero-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.65);
+}
+
+#circuit-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+#circuit-canvas canvas {
+  display: block;
+}
+
+.image-label {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 9px;
+  text-shadow: 0 1px 5px #000;
+}
+
+.floating-tag {
+  position: absolute;
+  right: -5px;
+  top: 35px;
+  padding: 17px;
+  background: var(--lime);
+  color: var(--ink);
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: bold;
+  transform: rotate(5deg);
+}
+
+/* FRANJA */
+
+.marquee {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 23px 15px;
+  text-align: center;
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  line-height: 2;
+}
+
+.marquee span {
+  color: var(--lime);
+  padding: 0 12px;
+}
+
+/* SECCIONES */
+
+.section {
+  padding: 110px 8%;
+}
+
+.section-number {
+  color: var(--muted);
+  margin-bottom: 45px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr .8fr;
+  gap: 90px;
+  align-items: center;
+}
+
+.intro-grid h2,
+.section-heading h2,
+.process-section h2,
+.manifesto h2 {
+  font-size: clamp(45px, 6vw, 75px);
+  line-height: .98;
+  letter-spacing: -5px;
+}
+
+.intro-grid h2 span,
+.section-heading h2 span,
+.process-section h2 span {
+  color: var(--olive);
+}
+
+.intro-text p {
+  font-size: 17px;
+  line-height: 1.75;
+  color: #55564e;
+  margin-bottom: 20px;
+}
+
+.small-note {
+  margin-top: 35px;
+  font-size: 9px;
+}
+
+.small-note span {
+  color: var(--olive);
+  font-size: 18px;
+  margin-right: 8px;
+}
+
+/* EXPLORACIONES */
+
+.explorations {
+  background: #e9e7df;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+}
+
+.section-heading p {
+  max-width: 310px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #66665e;
+  margin-bottom: 5px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 65px;
+}
+
+.explore-card {
+  background: var(--paper);
+  transition: transform .3s;
+  overflow: hidden;
+}
+
+.explore-card:hover {
+  transform: translateY(-7px);
+}
+
+.card-image {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+  filter: saturate(.7);
+}
+
+.explore-card:hover .card-image img {
+  transform: scale(1.04);
+}
+
+.card-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: var(--lime);
+  padding: 9px 12px;
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+}
+
+.card-content {
+  padding: 28px;
+}
+
+.card-category {
+  color: var(--olive);
+  font-size: 9px;
+}
+
+.card-content h3 {
+  font-size: 29px;
+  letter-spacing: -1.5px;
+  margin: 12px 0;
+}
+
+.card-content p {
+  max-width: 420px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #66665e;
+}
+
+/* PROCESO */
+
+.process-section {
+  background: #dce9bc;
+  padding: 110px 8%;
+}
+
+.process-section h2 {
+  margin-bottom: 25px;
+}
+
+.process-intro {
+  max-width: 550px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #555c43;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  margin-top: 70px;
+}
+
+.step {
+  border-top: 2px solid var(--ink);
+  padding-top: 20px;
+}
+
+.step > span {
+  font-family: "DM Mono", monospace;
+  font-size: 12px;
+}
+
+.step h3 {
+  font-size: 26px;
+  letter-spacing: -1px;
+  margin: 20px 0 12px;
+}
+
+.step p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555c43;
+}
+
+/* MANIFIESTO */
+
+.manifesto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 570px;
+  background: var(--soft);
+}
+
+.manifesto-image {
+  min-height: 570px;
+}
+
+.manifesto-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.manifesto-text {
+  padding: 85px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.manifesto h2 {
+  margin: 10px 0 30px;
+}
+
+.manifesto-text p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #55564e;
+  max-width: 450px;
+}
+
+.manifesto-signature {
+  margin-top: 45px;
+  font-size: 9px;
+}
+
+/* CONTACTO */
+
+.contact-section {
+  padding: 120px 8%;
+  text-align: center;
+  background: var(--lime);
+}
+
+.contact-section .section-number {
+  color: #515d30;
+}
+
+.contact-section h2 {
+  font-size: clamp(43px, 7vw, 86px);
+  line-height: .97;
+  letter-spacing: -6px;
+  margin: 30px auto;
+}
+
+.contact-section h2 span {
+  color: #627b24;
+}
+
+.contact-section > p {
+  max-width: 560px;
+  margin: 0 auto 35px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.button-dark {
+  background: var(--ink);
+  color: white;
+}
+
+.button-dark:hover {
+  background: white;
+  color: var(--ink);
+}
+
+.contact-note {
+  margin-top: 45px;
+  font-size: 9px;
+}
+
+/* PIE */
+
+footer {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 30px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+footer p,
+footer > a:last-child {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #c5c5bb;
+}
+
+footer > a:last-child:hover {
+  color: var(--lime);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .hero {
+    gap: 30px;
+  }
+
+  .hero h1 {
+    font-size: 75px;
+    letter-spacing: -6px;
+  }
+
+  .hero-art {
+    height: 400px;
+  }
+
+  .intro-grid {
+    gap: 40px;
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .manifesto-text {
+    padding: 60px 8%;
+  }
+
+}
+
+@media (max-width: 650px) {
+
+  .navbar {
+    padding: 18px 6%;
+  }
+
+  .nav-links,
+  .nav-cta {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar.menu-open {
+    flex-wrap: wrap;
+  }
+
+  .navbar.menu-open .nav-links {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 0;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 65px 7%;
+  }
+
+  .hero h1 {
+    font-size: clamp(68px, 16vw, 100px);
+    letter-spacing: -6px;
+  }
+
+  .hero-art {
+    height: 360px;
+  }
+
+  .hero-description {
+    font-size: 18px;
+  }
+
+  .section {
+    padding: 75px 7%;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .intro-grid h2,
+  .section-heading h2,
+  .process-section h2,
+  .manifesto h2 {
+    font-size: 55px;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading p {
+    margin-top: 25px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 40px;
+  }
+
+  .card-image {
+    height: 290px;
+  }
+
+  .process-section {
+    padding: 75px 7%;
+  }
+
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+    margin-top: 45px;
+  }
+
+  .manifesto {
+    grid-template-columns: 1fr;
+  }
+
+  .manifesto-image {
+    min-height: 320px;
+    height: 320px;
+  }
+
+  .manifesto-text {
+    padding: 65px 7%;
+  }
+
+  .contact-section {
+    padding: 85px 7%;
+  }
+
+  .contact-section h2 {
+    font-size: 52px;
+    letter-spacing: -3px;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 7%;
+  }
+
+}
+
+@media (max-width: 390px) {
+
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h1 {
+    font-size: 65px;
+  }
+
+}
 
