@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Circuitos sensibles | San Soto</title>
+
+  <meta name="description" content="Laboratorio de experimentación artística en electrónica blanda, textiles, luz y objetos sensibles.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+
+<body>
+
+  <!-- NAVEGACIÓN -->
+
+  <header class="navbar">
+    <a href="#inicio" class="logo">
+      CIRCUITOS<span>.</span>SENSIBLES
+    </a>
+
+      <nav class="nav-links">
+       <a href="javascript:void(0)" data-target="taller">EL TALLER</a>
+       <a href="javascript:void(0)" data-target="explorar">EXPLORAR</a>
+       <a href="javascript:void(0)" data-target="proceso">EXPERIENCIA</a>
+       <a href="javascript:void(0)" data-target="contacto">CONTACTO</a>
+      </nav>
+
+    <a href="#contacto" class="nav-cta">PARTICIPAR ↗</a>
+
+    <button class="menu-toggle" aria-label="Abrir menú">
+      ☰
+    </button>
+  </header>
+
+
+  <main>
+
+    <!-- PORTADA -->
+
+    <section class="hero" id="inicio">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="dot"></span>
+          LABORATORIO DE ARTE + TECNOLOGÍA
+        </div>
+
+        <h1>
+          Circuitos<br>
+          <span>sensibles.</span>
+        </h1>
+
+        <p class="hero-description">
+          Cuando la materia se conecta, aparecen nuevas
+          formas de sentir, crear y experimentar.
+        </p>
+
+        <a href="#taller" class="button">
+          DESCUBRÍ EL TALLER ↘
+        </a>
+
+        <div class="hero-note">
+          TEXTIL · LUZ · ELECTRÓNICA · EXPERIMENTACIÓN
+        </div>
+
+      </div>
+
+      <div class="hero-art">
+
+        <img
+          src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=85"
+          alt="Espacio de trabajo y experimentación artística"
+        >
+
+        <div id="circuit-canvas"></div>
+
+        <div class="image-label">
+          <span>01 / MATERIA EN CONEXIÓN</span>
+          <span>2027</span>
+        </div>
+
+        <div class="floating-tag">
+          SOFT<br>CIRCUITS
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FRASE -->
+
+    <div class="marquee">
+      HILOS <span>✳</span> LUZ <span>✳</span>
+      MATERIA <span>✳</span> ELECTRÓNICA <span>✳</span>
+      MOVIMIENTO <span>✳</span> CUERPO <span>✳</span>
+    </div>
+
+
+    <!-- PRESENTACIÓN -->
+
+    <section class="section introduction" id="taller">
+
+      <div class="section-number">01 / UNA INVITACIÓN</div>
+
+      <div class="intro-grid">
+
+        <h2>
+          Pensar con<br>
+          las manos.<br>
+          <span>Crear con</span><br>
+          electrónica.
+        </h2>
+
+        <div class="intro-text">
+
+          <p>
+            Circuitos sensibles es un espacio de experimentación
+            artística con textiles, electrónica blanda y materiales
+            cotidianos.
+          </p>
+
+          <p>
+            Un laboratorio para descubrir cómo la electricidad
+            puede habitar una tela, recorrer un hilo, encender
+            una superficie o transformar un objeto.
+          </p>
+
+          <p>
+            No necesitás conocimientos previos. Partimos de la
+            curiosidad, la exploración y el hacer. Probamos,
+            conectamos, desarmamos y volvemos a construir.
+          </p>
+
+          <div class="small-note">
+            <span>✳</span> NO HACE FALTA EXPERIENCIA PREVIA
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- UNIVERSOS DE EXPLORACIÓN -->
+
+    <section class="section explorations" id="explorar">
+
+      <div class="section-number">02 / UNIVERSOS DE EXPLORACIÓN</div>
+
+      <div class="section-heading">
+        <h2>
+          La tecnología<br>
+          también puede<br>
+          <span>ser blanda.</span>
+        </h2>
+
+        <p>
+          Cuatro puertas de entrada para experimentar
+          con materiales, conexiones y nuevas sensibilidades.
+        </p>
+      </div>
+
+
+      <div class="cards-grid">
+
+        <article class="explore-card">
+
+          <div class="card-image">
+            <img
+              src="bordado.jpg"
+              alt="Textiles y materiales"
+            >
+            <span class="card-number">01</span>
+          </div>
+
+          <div class="card-content">
+            <span class="card-category">HILO + LUZ</span>
+            <h3>Bordar la luz</h3>
+            <p>
+              Hilos conductivos, LEDs y bordados que incorporan
+              luz a las superficies textiles.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="explore-card">
+
+          <div class="card-image">
+            <img
+              src="tacto.jpg"
+              alt="Materiales y objetos de experimentación"
+            >
+            <span class="card-number">02</span>
+          </div>
+
+          <div class="card-content">
+            <span class="card-category">TACTO + CONEXIÓN</span>
+            <h3>Textiles sensibles</h3>
+            <p>
+              Materiales flexibles, contacto, presión y pequeños
+              circuitos que responden al cuerpo.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="explore-card">
+
+          <div class="card-image">
+            <img
+              src="tramas.jpg"
+              alt="Composición de objetos y materiales"
+            >
+            <span class="card-number">03</span>
+          </div>
+
+          <div class="card-content">
+            <span class="card-category">TRAMA + LUMINOSIDAD</span>
+            <h3>Tramas luminosas</h3>
+            <p>
+              Transparencias, fibras ópticas, luz y exploración
+              de nuevas materialidades.
+            </p>
+          </div>
+
+        </article>
+
+
+        <article class="explore-card">
+
+          <div class="card-image">
+            <img
+              src="textil sonoro.jpg"
+              alt="Proceso creativo y trabajo manual"
+            >
+            <span class="card-number">04</span>
+          </div>
+
+          <div class="card-content">
+            <span class="card-category">OBJETO + EXPERIMENTO</span>
+            <h3>Objetos que sienten</h3>
+            <p>
+              Pequeñas esculturas, piezas portables y objetos
+              textiles interactivos.
+            </p>
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- PROCESO -->
+
+    <section class="process-section" id="proceso">
+
+      <div class="section-number">03 / EL PROCESO</div>
+
+      <h2>
+        Explorar, conectar,<br>
+        <span>transformar.</span>
+      </h2>
+
+      <p class="process-intro">
+        Cada encuentro es una oportunidad para investigar
+        una materialidad, descubrir una técnica y desarrollar
+        una pequeña pieza.
+      </p>
+
+
+      <div class="steps-grid">
+
+        <article class="step">
+          <span>01</span>
+          <h3>Explorar</h3>
+          <p>
+            Conocer materiales conductivos y experimentar
+            con circuitos simples.
+          </p>
+        </article>
+
+        <article class="step">
+          <span>02</span>
+          <h3>Conectar</h3>
+          <p>
+            Incorporar luz, hilos y componentes a las
+            superficies textiles.
+          </p>
+        </article>
+
+        <article class="step">
+          <span>03</span>
+          <h3>Sensibilizar</h3>
+          <p>
+            Investigar el tacto, la presión y las conexiones
+            flexibles.
+          </p>
+        </article>
+
+        <article class="step">
+          <span>04</span>
+          <h3>Crear</h3>
+          <p>
+            Diseñar y construir un objeto o pieza textil propia.
+          </p>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONCEPTO -->
+
+    <section class="manifesto">
+
+      <div class="manifesto-image">
+        <img
+          src="https://images.unsplash.com/photo-1452860606245-08befc0ff44b?auto=format&fit=crop&w=1200&q=85"
+          alt="Espacio creativo de experimentación"
+        >
+      </div>
+
+      <div class="manifesto-text">
+
+        <div class="section-number">04 / UNA FORMA DE HACER</div>
+
+        <h2>
+          Entre lo<br>
+          orgánico y<br>
+          lo electrónico.
+        </h2>
+
+        <p>
+          Nos interesa explorar los encuentros entre el cuerpo,
+          los materiales y la tecnología. Pensar el textil como
+          una superficie viva, capaz de alojar conexiones,
+          transmitir señales y producir experiencias.
+        </p>
+
+        <div class="manifesto-signature">
+          CIRCUITOS SENSIBLES — SAN SOTO
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CONTACTO -->
+
+    <section class="contact-section" id="contacto">
+
+      <div class="section-number">05 / UN ESPACIO PARA EXPERIMENTAR</div>
+
+      <h2>
+        ¿Y si el próximo<br>
+        material que usás<br>
+        <span>también pudiera sentir?</span>
+      </h2>
+
+      <p>
+        Un laboratorio para curiosos en         explorar los cruces entre arte, textil y tecnología.
+      </p>
+
+   <!--   <a
+        href="mailto:TUEMAIL@ejemplo.com?subject=Consulta%20Circuitos%20sensibles"
+        class="button button-dark"
+      > 
+        CONSULTAR POR EL TALLER ↗
+      </a>/-->
+
+      <div class="contact-note">
+        SIN EXPERIENCIA PREVIA · ESPACIO DE EXPERIMENTACIÓN
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- PIE DE PÁGINA -->
+
+  <footer>
+
+    <a href="#inicio" class="footer-logo">
+      CIRCUITOS<span>.</span>SENSIBLES
+    </a>
+
+    <p>
+      SAN SOTO · ARTE · TEXTIL · TECNOLOGÍA
+    </p>
+
+    <a href="#inicio">VOLVER ARRIBA ↑</a>
+
+  </footer>
+
+
+  <script src="sketch.js"></script>
+
+</body>
+</html>
